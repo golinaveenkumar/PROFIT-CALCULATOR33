@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Battery Profit Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    input, select, button { margin: 5px; padding: 5px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    table, th, td { border: 1px solid black; padding: 8px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h2>🔋 Battery Profit Calculator</h2>
+
+  <label>Customer Name: </label><input id="customerName"><br>
+  <label>Customer Number: </label><input id="customerNumber"><br>
+  <label>Battery Model: </label><input id="batteryModel"><br>
+  <label>DP Price: </label><input id="dpPrice" type="number"><br>
+  <label>Customer Price: </label><input id="customerPrice" type="number"><br>
+  
+  <label>Scrap Model: </label>
+  <select id="scrapModel" onchange="setScrapPrice()">
+    <option value="">--Select--</option>
+    <option value="135">2.5AH</option>
+    <option value="186">4AH</option>
+    <option value="262">5AH</option>
+    <option value="301">7AH</option>
+    <option value="396">9AH</option>
+    <option value="622">14AH</option>
+    <option value="1108">32AH</option>
+    <option value="1239">35AH</option>
+    <option value="1352">40AH</option>
+    <option value="1638">50AH</option>
+    <option value="1941">55AH</option>
+    <option value="1946">60AH</option>
+    <option value="2130">65AH</option>
+    <option value="2328">70AH</option>
+    <option value="2556">75AH</option>
+    <option value="2680">80AH</option>
+    <option value="2779">88AH</option>
+    <option value="3136">100AH</option>
+    <option value="3942">170AH</option>
+    <option value="4465">150AH</option>
+  </select><br>
+
+  <label>Scrap Price: </label><input id="scrapPrice" readonly><br><br>
+
+  <button onclick="calculateProfit()">Add Sale</button>
+
+  <h3>Sales Records</h3>
+  <table id="salesTable">
+    <tr>
+      <th>Date</th>
+      <th>Name</th>
+      <th>Number</th>
+      <th>Battery Model</th>
+      <th>DP Price</th>
+      <th>Customer Price</th>
+      <th>Scrap Model</th>
+      <th>Scrap Price</th>
+      <th>Profit</th>
+    </tr>
+  </table>
+
+  <script>
+    function setScrapPrice() {
+      let scrapPrice = document.getElementById("scrapModel").value;
+      document.getElementById("scrapPrice").value = scrapPrice;
+    }
+
+    function calculateProfit() {
+      let name = document.getElementById("customerName").value;
+      let number = document.getElementById("customerNumber").value;
+      let model = document.getElementById("batteryModel").value;
+      let dp = parseFloat(document.getElementById("dpPrice").value) || 0;
+      let customerPrice = parseFloat(document.getElementById("customerPrice").value) || 0;
+      let scrapModel = document.getElementById("scrapModel").options[document.getElementById("scrapModel").selectedIndex].text;
+      let scrapPrice = parseFloat(document.getElementById("scrapPrice").value) || 0;
+
+      let profit = customerPrice - (dp - scrapPrice);
+      let date = new Date().toLocaleDateString();
+
+      let table = document.getElementById("salesTable");
+      let row = table.insertRow();
+      row.insertCell(0).innerHTML = date;
+      row.insertCell(1).innerHTML = name;
+      row.insertCell(2).innerHTML = number;
+      row.insertCell(3).innerHTML = model;
+      row.insertCell(4).innerHTML = dp;
+      row.insertCell(5).innerHTML = customerPrice;
+      row.insertCell(6).innerHTML = scrapModel;
+      row.insertCell(7).innerHTML = scrapPrice;
+      row.insertCell(8).innerHTML = profit;
+    }
+  </script>
+</body>
+</html>
